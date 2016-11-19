@@ -1,13 +1,10 @@
+package quiz;
+
 import junit.framework.Assert;
 
-public static class Main {
+public class UndoManagerQuiz {
 
-    public static void main() {
-        Case01();
-        Case02();
-        Case03();
-    }
-
+    @Test
     public void Case01() {
         System.out.printf("Case: normal undo/redo.\n");
 
@@ -34,6 +31,7 @@ public static class Main {
         Assert.assertEquals(250, manager.getNumber());
     }
 
+    @Test
     public void Case02() {
         System.out.printf("Case: operations are more than than maximum size of undo list.\n");
 
@@ -55,6 +53,7 @@ public static class Main {
         Assert.assertEquals(2, manager.getNumber());
     }
 
+    @Test
     public void Case03() {
         System.out.printf("Case: Arbitrarily redo/undo for many times.\n");
 
@@ -77,40 +76,5 @@ public static class Main {
         Assert.assertEquals(3, manager.getNumber());
         manager.redo(); // do nothing
         Assert.assertEquals(3, manager.getNumber());
-    }
-}
-
-public static class UndoManager {
-
-    public UndoManager(int number, int historySize) {
-        // TODO
-    }
-
-    public int getNumber() {
-        return -1; // TODO
-    }
-
-    public void undo() {
-        // TODO
-    }
-
-    public void redo() {
-        // TODO
-    }
-
-    public void add(int num) {
-        // TODO
-    }
-
-    public void subtract(int num) {
-        // TODO
-    }
-
-    public void multiply(int num) {
-        // TODO
-    }
-
-    public void divide(int num) {
-        // TODO
     }
 }
