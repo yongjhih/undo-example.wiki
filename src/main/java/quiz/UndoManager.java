@@ -35,24 +35,32 @@ public class UndoManager {
         System.err.println("Cannot redo anymore");
     }
 
+    // or TODO undoAdd
+    // TODO add(doAction: (Context) -> Unit, undoAction, (Context) -> Unit) , history.op(Op)
     public void add(int num) {
         history.set((index+1) % historySize, (getNumber() + num));
         index++;
         latestIndex = index;
     }
 
+    // TODO undoSubtract
+    // TODO subtract(doAction: (Context) -> Unit, undoAction, (Context) -> Unit)
     public void subtract(int num) {
         history.set((index+1) % historySize, (getNumber() - num));
         index++;
         latestIndex = index;
     }
 
+    // TODO undoMultiply
+    // TODO multiply(doAction: (Context) -> Unit, undoAction, (Context) -> Unit)
     public void multiply(int num) {
         history.set((index+1) % historySize, (getNumber() * num));
         index++;
         latestIndex = index;
     }
 
+    // TODO undoDivide
+    // TODO divide(doAction: (Context) -> Unit, undoAction, (Context) -> Unit)
     public void divide(int num) {
         history.set((index+1) % historySize, (getNumber() / num));
         index++;
