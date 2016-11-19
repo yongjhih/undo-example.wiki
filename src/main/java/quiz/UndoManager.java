@@ -1,6 +1,7 @@
 package quiz;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 
@@ -13,17 +14,19 @@ public class UndoManager {
 
     public UndoManager(int number, int historySize) {
         this.number = number;
-        this.historySize = historySize;
-        this.history = new ArrayList<>();
-        history.add(number);
+        this.historySize = historySize + 1;
+        // TODO change a better structure for ring
+        this.history = new ArrayList<>(this.historySize);
+        for (int i=0; i < this.historySize; i++) history.add(0);
+        history.set(index, number);
     }
 
     public int getNumber() {
-        return history.get(index);
+        return history.get(index % historySize);
     }
 
     public void undo() {
-        if ((index - 1) >= 0 && (latestIndex - index) < historySize) index--;
+        if ((index - 1) >= 0 && (latestIndex - index) < historySize - 1) index--;
         System.err.println("Cannot undo anymore");
     }
 
@@ -33,25 +36,25 @@ public class UndoManager {
     }
 
     public void add(int num) {
-        history.add((history.get(index) + num));
+        history.set((index+1) % historySize, (getNumber() + num));
         index++;
         latestIndex = index;
     }
 
     public void subtract(int num) {
-        history.add((history.get(index) - num));
+        history.set((index+1) % historySize, (getNumber() - num));
         index++;
         latestIndex = index;
     }
 
     public void multiply(int num) {
-        history.add((history.get(index) * num));
+        history.set((index+1) % historySize, (getNumber() * num));
         index++;
         latestIndex = index;
     }
 
     public void divide(int num) {
-        history.add((history.get(index) / num));
+        history.set((index+1) % historySize, (getNumber() / num));
         index++;
         latestIndex = index;
     }
