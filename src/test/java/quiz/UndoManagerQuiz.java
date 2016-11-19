@@ -1,6 +1,8 @@
 package quiz;
 
-import junit.framework.Assert;
+import org.junit.Test;
+
+import static junit.framework.Assert.*;
 
 public class UndoManagerQuiz {
 
@@ -14,21 +16,21 @@ public class UndoManagerQuiz {
         manager.divide(2);      // 100
         manager.multiply(4);    // 400
 
-        Assert.assertEquals(400, manager.getNumber());
+        assertEquals(400, manager.getNumber());
         manager.undo();
-        Assert.assertEquals(100, manager.getNumber());
+        assertEquals(100, manager.getNumber());
         manager.undo();
-        Assert.assertEquals(200, manager.getNumber());
+        assertEquals(200, manager.getNumber());
         manager.undo();
-        Assert.assertEquals(250, manager.getNumber());
+        assertEquals(250, manager.getNumber());
         manager.undo();
-        Assert.assertEquals(100, manager.getNumber());
+        assertEquals(100, manager.getNumber());
         manager.redo();
-        Assert.assertEquals(250, manager.getNumber());
+        assertEquals(250, manager.getNumber());
         manager.redo();
-        Assert.assertEquals(200, manager.getNumber());
+        assertEquals(200, manager.getNumber());
         manager.undo();
-        Assert.assertEquals(250, manager.getNumber());
+        assertEquals(250, manager.getNumber());
     }
 
     @Test
@@ -41,16 +43,16 @@ public class UndoManagerQuiz {
         manager.add(1); // 4
         manager.add(1); // 5
 
-        Assert.assertEquals(5, manager.getNumber());
+        assertEquals(5, manager.getNumber());
         manager.undo();
-        Assert.assertEquals(4, manager.getNumber());
+        assertEquals(4, manager.getNumber());
         manager.undo();
-        Assert.assertEquals(3, manager.getNumber());
+        assertEquals(3, manager.getNumber());
         manager.undo();
-        Assert.assertEquals(2, manager.getNumber());
+        assertEquals(2, manager.getNumber());
         manager.undo();
         // The first operation should be erase because the history size is only 3.
-        Assert.assertEquals(2, manager.getNumber());
+        assertEquals(2, manager.getNumber());
     }
 
     @Test
@@ -65,16 +67,16 @@ public class UndoManagerQuiz {
         // do nothing
         manager.redo();
 
-        Assert.assertEquals(3, manager.getNumber());
+        assertEquals(3, manager.getNumber());
         manager.undo();
-        Assert.assertEquals(2, manager.getNumber());
+        assertEquals(2, manager.getNumber());
         manager.undo();
-        Assert.assertEquals(1, manager.getNumber());
+        assertEquals(1, manager.getNumber());
         manager.redo();
-        Assert.assertEquals(2, manager.getNumber());
+        assertEquals(2, manager.getNumber());
         manager.redo();
-        Assert.assertEquals(3, manager.getNumber());
+        assertEquals(3, manager.getNumber());
         manager.redo(); // do nothing
-        Assert.assertEquals(3, manager.getNumber());
+        assertEquals(3, manager.getNumber());
     }
 }
