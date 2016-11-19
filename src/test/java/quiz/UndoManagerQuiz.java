@@ -2,7 +2,7 @@ package quiz;
 
 import org.junit.Test;
 
-import static junit.framework.Assert.*;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class UndoManagerQuiz {
 
@@ -16,21 +16,21 @@ public class UndoManagerQuiz {
         manager.divide(2);      // 100
         manager.multiply(4);    // 400
 
-        assertEquals(400, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(400);
         manager.undo();
-        assertEquals(100, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(100);
         manager.undo();
-        assertEquals(200, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(200);
         manager.undo();
-        assertEquals(250, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(250);
         manager.undo();
-        assertEquals(100, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(100);
         manager.redo();
-        assertEquals(250, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(250);
         manager.redo();
-        assertEquals(200, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(200);
         manager.undo();
-        assertEquals(250, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(250);
     }
 
     @Test
@@ -43,16 +43,16 @@ public class UndoManagerQuiz {
         manager.add(1); // 4
         manager.add(1); // 5
 
-        assertEquals(5, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(5);
         manager.undo();
-        assertEquals(4, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(4);
         manager.undo();
-        assertEquals(3, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(3);
         manager.undo();
-        assertEquals(2, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(2);
         manager.undo();
         // The first operation should be erase because the history size is only 3.
-        assertEquals(2, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(2);
     }
 
     @Test
@@ -67,16 +67,16 @@ public class UndoManagerQuiz {
         // do nothing
         manager.redo();
 
-        assertEquals(3, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(3);
         manager.undo();
-        assertEquals(2, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(2);
         manager.undo();
-        assertEquals(1, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(1);
         manager.redo();
-        assertEquals(2, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(2);
         manager.redo();
-        assertEquals(3, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(3);
         manager.redo(); // do nothing
-        assertEquals(3, manager.getNumber());
+        assertThat(manager.getNumber()).isEqualTo(3);
     }
 }
